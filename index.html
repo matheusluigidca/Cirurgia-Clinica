@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cirurgia Clínica — Guia do Residente</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0F6E56;--teal-dark:#085041;--teal-mid:#1D9E75;--teal-light:#E1F5EE;--teal-pale:#F0FAF6;
+  --amber:#EF9F27;--amber-light:#FEF3E2;--amber-dark:#854F0B;
+  --blue-light:#E6F4FF;--blue:#185FA5;
+  --danger:#C0392B;--danger-light:#FDEDEC;
+  --bg:#F4F6F4;--card:#fff;--border:rgba(0,0,0,0.08);
+  --text:#1A2520;--muted:#5A7068;--hint:#8FA89E;
+  --success:#0F6E56;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --teal:#1D9E75;--teal-dark:#0F6E56;--teal-light:rgba(29,158,117,0.15);--teal-pale:rgba(29,158,117,0.08);
+    --amber-light:rgba(239,159,39,0.15);--blue-light:rgba(24,95,165,0.15);
+    --danger-light:rgba(192,57,43,0.15);
+    --bg:#161E1B;--card:#1E2A26;--border:rgba(255,255,255,0.08);
+    --text:#E2EDE9;--muted:#7FA898;--hint:#4A6A60;
+  }
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+#app{max-width:860px;margin:0 auto;padding-bottom:80px}
+
+/* ── HEADER ── */
+.header{background:var(--teal-dark);padding:20px 20px 0;position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;background:rgba(255,255,255,0.04);border-radius:50%}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.header-brand{display:flex;align-items:center;gap:10px}
+.header-icon{width:34px;height:34px;background:rgba(255,255,255,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.header-icon svg{width:16px;height:16px;stroke:#fff}
+.header h1{font-size:16px;font-weight:600;color:#fff;letter-spacing:-0.2px}
+.header p{font-size:11px;color:rgba(255,255,255,0.55);margin-top:1px}
+.header-badge{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:0.3px}
+
+/* ── NAV ── */
+.nav{display:flex;background:var(--teal-dark);padding:0 4px;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex-shrink:0;padding:12px 14px;background:none;border:none;color:rgba(255,255,255,0.5);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;border-bottom:2px solid transparent;white-space:nowrap}
+.nav button.active{color:#fff;border-bottom-color:var(--teal-mid)}
+
+/* ── CONTENT ── */
+.content{padding:16px}
+.section-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:14px;letter-spacing:-0.2px}
+
+/* ── PROC CARDS ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.proc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:all .18s}
+.proc-card:hover{border-color:var(--teal-mid);transform:translateY(-2px);box-shadow:0 4px 16px rgba(15,110,86,0.1)}
+.proc-card .pc-icon{width:36px;height:36px;border-radius:10px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.proc-card .pc-icon svg{width:16px;height:16px;stroke:var(--teal)}
+.proc-card h3{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.3}
+.proc-card .tag{font-size:10px;font-weight:500;color:var(--teal);background:var(--teal-light);border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:6px}
+.proc-card .tag.emerg{color:var(--danger);background:var(--danger-light)}
+.proc-card .tag.lap{color:var(--blue);background:var(--blue-light)}
+.proc-card p{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ── DETAIL ── */
+.detail{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.detail-header{background:var(--teal-dark);padding:20px;position:relative;overflow:hidden}
+.detail-header::after{content:'';position:absolute;right:-30px;top:-30px;width:150px;height:150px;background:rgba(255,255,255,0.04);border-radius:50%}
+.detail-header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.detail-header h2{font-size:17px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:4px}
+.detail-header p{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5}
+.back-btn{background:rgba(255,255,255,0.12);border:none;color:#fff;padding:6px 14px;border-radius:10px;cursor:pointer;font-size:12px;font-family:inherit;font-weight:500;white-space:nowrap;flex-shrink:0;transition:background .15s}
+.back-btn:hover{background:rgba(255,255,255,0.2)}
+
+/* ── DETAIL INNER TABS ── */
+.detail-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg);padding:0 4px}
+.detail-tab{padding:11px 16px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:all .15s;white-space:nowrap}
+.detail-tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+.detail-panel{display:none;padding:18px 20px}
+.detail-panel.active{display:block}
+
+/* ── STEPS ── */
+.steps{list-style:none}
+.step{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}
+.step-num{min-width:28px;height:28px;background:var(--teal);color:#fff;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;margin-top:1px}
+.step-content h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.step-content p{font-size:12px;color:var(--muted);line-height:1.6}
+.alert-box{background:var(--amber-light);border-left:3px solid var(--amber);border-radius:0 12px 12px 0;padding:11px 14px;margin:0 0 16px;font-size:12px;color:var(--amber-dark);line-height:1.6;font-weight:500}
+.mat-wrap{margin-top:14px;padding:14px;background:var(--teal-pale);border-radius:12px}
+.mat-wrap .mlabel{font-size:11px;font-weight:600;color:var(--teal);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.4px}
+.mat-tags{display:flex;flex-wrap:wrap;gap:6px}
+.mat-tag{font-size:11px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:4px 10px;color:var(--text)}
+
+/* ── DIAGRAM ── */
+.diag-wrap{background:var(--bg);border-radius:12px;padding:12px;margin-bottom:12px}
+.diag-wrap svg{width:100%;height:auto;display:block}
+.diag-caption{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6;text-align:center}
+.diag-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* ── SUTURAS ── */
+.sutura-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.sutura-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;transition:border-color .15s}
+.sutura-card:hover{border-color:var(--teal-mid)}
+.sutura-card h3{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sutura-card .viz{height:64px;background:var(--bg);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.sutura-card p{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:3px}
+.badge{font-size:10px;font-weight:600;color:var(--teal);background:var(--teal-light);border-radius:6px;padding:2px 8px}
+svg.sutura-svg{width:100%;height:60px}
+
+/* ── PROTOCOLS ── */
+.proto-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;transition:border-color .15s}
+.proto-card:hover{border-color:var(--teal-mid)}
+.proto-head{background:var(--teal-pale);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.proto-head h3{font-size:13px;font-weight:600;color:var(--teal-dark)}
+.proto-body{padding:12px 16px}
+.proto-row{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.proto-row:last-child{border-bottom:none}
+.proto-label{font-size:11px;color:var(--muted);min-width:110px;flex-shrink:0;font-weight:500;padding-top:1px}
+.proto-val{font-size:12px;color:var(--text);line-height:1.6}
+.delete-btn{background:none;border:none;color:var(--hint);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:6px;transition:all .15s}
+.delete-btn:hover{background:var(--danger-light);color:var(--danger)}
+.section-header{font-size:11px;font-weight:600;color:var(--teal);background:var(--teal-light);padding:5px 10px;border-radius:8px;margin-bottom:4px;letter-spacing:0.3px}
+
+/* ── EDITOR ── */
+.editor-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.editor-box h3{font-size:14px;font-weight:600;color:var(--teal);margin-bottom:16px}
+.field-group{margin-bottom:14px}
+.field-group label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:0.3px}
+.field-group input,.field-group select,.field-group textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border .15s}
+.field-group input:focus,.field-group select:focus,.field-group textarea:focus{border-color:var(--teal)}
+.items-list{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:8px}
+.item-row{display:flex;gap:8px;padding:9px 12px;border-bottom:1px solid var(--border);align-items:center}
+.item-row:last-child{border-bottom:none}
+.item-row input{flex:1;border:none;background:transparent;font-family:inherit;font-size:12px;color:var(--text);outline:none}
+.item-row .rm{background:none;border:none;color:var(--hint);cursor:pointer;font-size:16px;line-height:1;padding:0 4px}
+.item-row .rm:hover{color:var(--danger)}
+.add-item-row{display:flex;gap:8px;margin-top:6px}
+.add-item-row input{flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-family:inherit;font-size:12px;color:var(--text);outline:none}
+.add-item-row input:focus{border-color:var(--teal)}
+.btn{padding:9px 18px;border-radius:10px;font-family:inherit;font-size:13px;cursor:pointer;transition:all .15s;font-weight:600}
+.btn-primary{background:var(--teal);color:#fff;border:none}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-ghost{background:none;border:1px solid var(--border);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn-row{display:flex;gap:8px;margin-top:16px}
+.empty-state{text-align:center;padding:32px 20px;color:var(--muted);font-size:13px}
+
+/* ── SEARCH & FILTERS ── */
+.search-wrap{position:relative;margin-bottom:14px}
+.search-wrap input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--border);border-radius:12px;background:var(--card);font-family:inherit;font-size:13px;color:var(--text);outline:none;transition:border .15s}
+.search-wrap input:focus{border-color:var(--teal)}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none;stroke:var(--hint)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filter-pill{padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);font-size:11px;font-weight:500;cursor:pointer;color:var(--muted);font-family:inherit;transition:all .15s}
+.filter-pill.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.filter-pill:hover:not(.active){border-color:var(--teal);color:var(--teal)}
+
+/* ── ANATOMY ── */
+.anat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;border-left:3px solid var(--teal)}
+.anat-card h3{font-size:13px;font-weight:600;color:var(--teal);margin-bottom:6px}
+.anat-card p{font-size:12px;color:var(--muted);line-height:1.7}
+
+/* ── CLASSIFICATIONS ── */
+.class-table{width:100%;border-collapse:collapse;font-size:12px}
+.class-table th{padding:9px 12px;text-align:left;font-size:11px;font-weight:600;background:var(--bg);color:var(--muted);border-bottom:1px solid var(--border);letter-spacing:0.3px;text-transform:uppercase}
+.class-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6;color:var(--text)}
+.class-table tr:last-child td{border-bottom:none}
+.class-table tbody tr:hover td{background:var(--teal-pale)}
+.asa-badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 10px;border-radius:8px;white-space:nowrap}
+.asa-1{background:#D5F5E3;color:#1E8449}
+.asa-2{background:#DAEEFF;color:#1A5276}
+.asa-3{background:#FEF9E7;color:#B7950B}
+.asa-4{background:#FDEBD0;color:#A04000}
+.asa-5{background:#FADBD8;color:#922B21}
+.asa-e{background:#922B21;color:#fff}
+.child-a{background:#E1F5EE;color:#085041;text-align:center}
+.child-b{background:#FEF9E7;color:#B7950B;text-align:center}
+.child-c{background:#FDEDEC;color:#922B21;text-align:center}
+.class-table th.child-a{background:#C8EEE2;color:#085041;text-align:center}
+.class-table th.child-b{background:#FCF3CF;color:#B7950B;text-align:center}
+.class-table th.child-c{background:#FADBD8;color:#922B21;text-align:center}
+.child-pill{font-size:11px;font-weight:600;padding:5px 14px;border-radius:20px}
+.child-pill-a{background:#E1F5EE;color:#085041}
+.child-pill-b{background:#FCF3CF;color:#9A7D0A}
+.child-pill-c{background:#FADBD8;color:#922B21}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--teal);color:#fff;padding:11px 20px;border-radius:12px;font-size:13px;font-weight:500;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;z-index:999;box-shadow:0 4px 16px rgba(15,110,86,0.3)}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ── STEPPER ── */
+.stepper-wrap{padding:18px 20px}
+.stepper-progress{margin-bottom:18px}
+.stepper-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.stepper-counter{font-size:11px;font-weight:600;color:var(--teal);letter-spacing:0.3px;text-transform:uppercase}
+.stepper-pct{font-size:11px;color:var(--muted)}
+.stepper-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.stepper-fill{height:100%;background:var(--teal);border-radius:2px;transition:width .35s cubic-bezier(.4,0,.2,1)}
+.stepper-card{background:var(--bg);border-radius:16px;padding:18px;margin-bottom:16px;min-height:220px;transition:opacity .2s}
+.stepper-card.fade{opacity:0}
+.stepper-etapa-tag{display:inline-block;font-size:10px;font-weight:600;color:var(--teal);background:var(--teal-light);border-radius:6px;padding:3px 10px;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:10px}
+.stepper-card h3{font-size:16px;font-weight:600;color:var(--text);margin-bottom:14px;line-height:1.3}
+.stepper-bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
+.stepper-bullets li{display:flex;gap:10px;font-size:13px;color:var(--text);line-height:1.6;align-items:flex-start}
+.stepper-bullets li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;margin-top:7px}
+.stepper-alert{background:var(--amber-light);border-left:3px solid var(--amber);border-radius:0 10px 10px 0;padding:10px 14px;margin-top:14px}
+.stepper-alert-title{font-size:10px;font-weight:700;color:var(--amber-dark);letter-spacing:0.4px;text-transform:uppercase;margin-bottom:5px}
+.stepper-alert ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.stepper-alert ul li{font-size:12px;color:var(--amber-dark);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.stepper-alert ul li::before{content:'▲';font-size:8px;flex-shrink:0;margin-top:4px}
+.stepper-nav{display:flex;gap:10px;align-items:center}
+.stepper-nav-btn{flex:1;padding:11px;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;border:1px solid var(--border)}
+.stepper-nav-btn.prev{background:var(--card);color:var(--muted)}
+.stepper-nav-btn.prev:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
+.stepper-nav-btn.next{background:var(--teal);color:#fff;border-color:var(--teal)}
+.stepper-nav-btn.next:hover{background:var(--teal-dark)}
+.stepper-nav-btn:disabled{opacity:0.35;cursor:not-allowed}
+.stepper-dots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.stepper-dot{width:6px;height:6px;border-radius:50%;background:var(--border);transition:all .2s;cursor:pointer}
+.stepper-dot.active{background:var(--teal);width:18px;border-radius:3px}
+.stepper-dot.done{background:var(--teal-mid)}
+
+/* ── PRESCRIPTION BUTTON ── */
+.rx-btn-wrap{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.rx-btn{width:100%;padding:14px;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .18s;border:none;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:-0.2px}
+.rx-btn:hover{background:var(--teal-dark);transform:translateY(-1px)}
+.rx-btn:active{transform:scale(0.98)}
+.rx-btn svg{width:18px;height:18px;stroke:#fff;flex-shrink:0}
+.rx-btn-sub{font-size:11px;opacity:.75;font-weight:400;margin-top:3px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div>
+          <h1>Cirurgia Clínica</h1>
+          <p>Guia de referência para residentes</p>
+        </div>
+      </div>
+      <span class="header-badge">v3</span>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="active" onclick="showTab('procedimentos')">Procedimentos</button>
+    <button onclick="showTab('suturas')">Suturas</button>
+    <button onclick="showTab('protocolos')">Protocolos</button>
+    <button onclick="showTab('anatomia')">Anatomia</button>
+    <button onclick="showTab('classificacoes')">Classificações</button>
+  </div>
+  <div class="content">
+
+    <!-- PROCEDIMENTOS -->
+    <div id="tab-procedimentos">
+      <div id="list-view">
+        <div class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Buscar procedimento..." oninput="filterProcs(this.value)">
+        </div>
+        <div class="filters">
+          <button class="filter-pill active" onclick="setFilter('todos',this)">Todos</button>
+          <button class="filter-pill" onclick="setFilter('emergencia',this)">Emergência</button>
+          <button class="filter-pill" onclick="setFilter('eletivo',this)">Eletivo</button>
+          <button class="filter-pill" onclick="setFilter('laparoscopia',this)">Laparoscopia</button>
+        </div>
+        <p class="section-title">Procedimentos cirúrgicos</p>
+        <div class="card-grid" id="proc-grid"></div>
+      </div>
+      <div id="detail-view" style="display:none"></div>
+    </div>
+
+    <!-- SUTURAS -->
+    <div id="tab-suturas" style="display:none">
+      <p class="section-title">Técnicas de sutura</p>
+      <div class="sutura-grid" id="sutura-grid"></div>
+    </div>
+
+    <!-- PROTOCOLOS -->
+    <div id="tab-protocolos" style="display:none">
+      <p class="section-title">Protocolos clínicos</p>
+      <div id="proto-list"></div>
+      <div id="proto-editor-toggle" style="margin-top:8px">
+        <button class="btn btn-primary" onclick="toggleEditor()">+ Adicionar protocolo do hospital</button>
+      </div>
+      <div id="proto-editor" style="display:none;margin-top:16px">
+        <div class="editor-box">
+          <h3>Novo protocolo</h3>
+          <div class="field-group">
+            <label>Nome do protocolo</label>
+            <input type="text" id="ed-name" placeholder="Ex: Protocolo de antibioticoterapia — Hospital X">
+          </div>
+          <div class="field-group">
+            <label>Categoria</label>
+            <select id="ed-cat">
+              <option value="Hospital">Hospital</option>
+              <option value="Eletivo">Eletivo</option>
+              <option value="Emergência">Emergência</option>
+              <option value="Geral">Geral</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Itens do protocolo</label>
+            <div class="items-list" id="items-list"></div>
+            <div class="add-item-row">
+              <input type="text" id="item-label" placeholder="Rótulo (ex: ATB profilático)">
+              <input type="text" id="item-val" placeholder="Valor / conduta">
+              <button class="btn btn-ghost" onclick="addItem()" style="white-space:nowrap">+ Item</button>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="saveProtocol()">Salvar protocolo</button>
+            <button class="btn btn-ghost" onclick="toggleEditor()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANATOMIA -->
+    <div id="tab-anatomia" style="display:none">
+      <p class="section-title">Referências anatômicas</p>
+      <div id="anatomia-content"></div>
+    </div>
+
+    <!-- CLASSIFICAÇÕES -->
+    <div id="tab-classificacoes" style="display:none">
+      <p class="section-title">Classificações cirúrgicas</p>
+      <div class="proto-card" style="margin-bottom:16px">
+        <div class="proto-head">
+          <h3>Risco cirúrgico — Classificação ASA</h3>
+          <span style="font-size:11px;color:var(--blue);font-weight:600">Anestesiologia</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="class-table">
+            <thead><tr><th style="width:90px">Classe</th><th>Descrição</th></tr></thead>
+            <tbody>
+              <tr><td><span class="asa-badge asa-1">ASA I</span></td><td>Paciente normal e saudável. Patologia cirúrgica localizada sem distúrbio sistêmico.</td></tr>
+              <tr><td><span class="asa-badge asa-2">ASA II</span></td><td>Doença sistêmica leve: cardiopatia levemente limitante, DM ou HAS controlados, anemia, extremos de idade, obesidade.</td></tr>
+              <tr><td><span class="asa-badge asa-3">ASA III</span></td><td>Doença sistêmica grave, limitante mas não incapacitante: cardiopatia grave, DM com complicações vasculares, insuficiência pulmonar moderada a grave, angina instável, IAM antigo.</td></tr>
+              <tr><td><span class="asa-badge asa-4">ASA IV</span></td><td>Doença sistêmica incapacitante com ameaça à vida: ICC, angina instável, miocardite ativa, insuficiência pulmonar, hepática, renal ou endócrina avançadas.</td></tr>
+              <tr><td><span class="asa-badge asa-5">ASA V</span></td><td>Paciente moribundo, poucas chances de sobrevivência: aneurisma com choque, TCE com hipertensão intracraniana, embolia pulmonar maciça.</td></tr>
+              <tr><td><span class="asa-badge asa-e">Emergência</span></td><td>Qualquer paciente operado em caráter de emergência. Classe V é sempre considerada emergência.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="proto-card">
+        <div class="proto-head">
+          <h3>Classificação de Child-Pugh — Função hepática</h3>
+          <span style="font-size:11px;color:var(--blue);font-weight:600">Hepatologia / Cirurgia</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="class-table">
+            <thead>
+              <tr>
+                <th>Parâmetro</th>
+                <th class="child-a">A <span style="font-weight:400;font-size:10px">(1 pt)</span></th>
+                <th class="child-b">B <span style="font-weight:400;font-size:10px">(2 pts)</span></th>
+                <th class="child-c">C <span style="font-weight:400;font-size:10px">(3 pts)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ascite</strong></td><td class="child-a">Ausente</td><td class="child-b">Controlável</td><td class="child-c">Difícil controle</td></tr>
+              <tr><td><strong>Encefalopatia</strong></td><td class="child-a">Ausente</td><td class="child-b">Graus I e II</td><td class="child-c">Graus III e IV</td></tr>
+              <tr><td><strong>Albumina (g/dL)</strong></td><td class="child-a">&gt; 3,5</td><td class="child-b">3,0 – 3,5</td><td class="child-c">&lt; 3,0</td></tr>
+              <tr><td><strong>Bilirrubina (mg/dL)</strong></td><td class="child-a">&lt; 2,0</td><td class="child-b">2,0 – 3,0</td><td class="child-c">&gt; 3,0</td></tr>
+              <tr><td><strong>Tempo de Protrombina</strong></td><td class="child-a">&gt; 80% / &lt; 4s</td><td class="child-b">60–80% / 4–6s</td><td class="child-c">&lt; 60% / &gt; 6s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border)">
+          <div class="child-pill child-pill-a">Child A: 5–6 pts · Baixo risco</div>
+          <div class="child-pill child-pill-b">Child B: 7–9 pts · Intermediário</div>
+          <div class="child-pill child-pill-c">Child C: 10–15 pts · Alto risco</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const diagrams = {
+  1:{title:'Fossa ilíaca direita — Apendicectomia',caption:'Vista anterior da fossa ilíaca direita. Ponto de McBurney indica o acesso cirúrgico padrão.',svg:`<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="380" height="260" rx="14" fill="#F0FAF6" stroke="#9FE1CB" stroke-width="1"/><ellipse cx="280" cy="195" rx="70" ry="55" fill="#F5CBA7" stroke="#E59866" stroke-width="1.5"/><text x="280" y="198" text-anchor="middle" font-size="12" fill="#784212" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Ceco</text><path d="M255,235 Q230,265 210,258 Q190,250 195,238 Q200,226 218,230 Q238,234 255,235Z" fill="#1D9E75" stroke="#0F6E56" stroke-width="1.5"/><text x="208" y="272" text-anchor="middle" font-size="11" fill="#085041" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Apêndice</text><path d="M170,160 Q200,155 230,175 Q250,188 255,200" fill="none" stroke="#85929E" stroke-width="8" stroke-linecap="round"/><text x="155" y="155" text-anchor="middle" font-size="10" fill="#566573" font-family="Plus Jakarta Sans,sans-serif">Íleo terminal</text><circle cx="200" cy="120" r="8" fill="#EF9F27" opacity="0.9"/><line x1="200" y1="128" x2="230" y2="160" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="4 3"/><text x="158" y="112" text-anchor="middle" font-size="11" fill="#854F0B" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Ponto de McBurney</text><path d="M40,80 Q80,60 130,90 Q160,105 180,120" fill="none" stroke="#AEB6BF" stroke-width="3" stroke-linecap="round"/><text x="78" y="68" text-anchor="middle" font-size="10" fill="#7F8C8D" font-family="Plus Jakarta Sans,sans-serif">Espinha ilíaca ASD</text><circle cx="200" cy="60" r="6" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="1"/><text x="200" y="48" text-anchor="middle" font-size="10" fill="#7F8C8D" font-family="Plus Jakarta Sans,sans-serif">Umbigo</text><path d="M155,108 Q180,122 205,132" fill="none" stroke="#0F6E56" stroke-width="2.5" stroke-dasharray="6 3" stroke-linecap="round"/><text x="138" y="148" text-anchor="start" font-size="10" fill="#0F6E56" font-family="Plus Jakarta Sans,sans-serif">Linha de incisão</text><path d="M265,225 Q270,215 268,205" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="3 2"/><text x="300" y="215" text-anchor="start" font-size="10" fill="#085041" font-family="Plus Jakarta Sans,sans-serif">A. apendicular</text></svg>`,legend:[{color:'#1D9E75',label:'Apêndice'},{color:'#F5CBA7',label:'Ceco'},{color:'#EF9F27',label:'Ponto de McBurney'},{color:'#85929E',label:'Íleo terminal'}]},
+  2:{title:'Triângulo de Calot — Colecistectomia Laparoscópica',caption:'Vista da face inferior hepática. CVS obrigatória antes de qualquer clipagem.',svg:`<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg"><path d="M30,30 Q200,15 390,50 Q395,120 370,140 Q300,160 200,150 Q100,145 40,120 Q20,90 30,30Z" fill="#1D9E75" opacity="0.15" stroke="#0F6E56" stroke-width="1.5"/><text x="200" y="80" text-anchor="middle" font-size="13" fill="#085041" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Fígado</text><rect x="178" y="148" width="14" height="80" rx="4" fill="#3498DB" opacity="0.8"/><text x="145" y="200" text-anchor="middle" font-size="10" fill="#1A5276" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">D. hepático</text><text x="145" y="212" text-anchor="middle" font-size="10" fill="#1A5276" font-family="Plus Jakarta Sans,sans-serif">comum</text><path d="M260,160 Q240,185 195,195" fill="none" stroke="#27AE60" stroke-width="6" stroke-linecap="round"/><text x="275" y="168" text-anchor="start" font-size="10" fill="#1E8449" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">D. cístico</text><ellipse cx="300" cy="195" rx="55" ry="35" fill="#F9E79F" stroke="#D4AC0D" stroke-width="1.5"/><text x="300" y="198" text-anchor="middle" font-size="11" fill="#7D6608" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Vesícula</text><path d="M220,155 Q245,168 260,178" fill="none" stroke="#EF9F27" stroke-width="3" stroke-linecap="round"/><circle cx="250" cy="172" r="4" fill="#EF9F27"/><text x="225" y="148" text-anchor="middle" font-size="10" fill="#854F0B" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">A. cística</text><path d="M185,155 Q230,155 260,160 Q240,185 195,195 Q185,180 185,155Z" fill="#EF9F27" opacity="0.15" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="5 3"/><text x="222" y="178" text-anchor="middle" font-size="10" fill="#854F0B" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Triângulo</text><text x="222" y="190" text-anchor="middle" font-size="10" fill="#854F0B" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">de Calot</text><rect x="248" y="184" width="10" height="6" rx="2" fill="#555" opacity="0.8"/><rect x="260" y="188" width="10" height="6" rx="2" fill="#555" opacity="0.8"/><text x="290" y="240" text-anchor="middle" font-size="10" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Clips (CVS obrigatória antes)</text></svg>`,legend:[{color:'#3498DB',label:'Ducto hepático comum'},{color:'#27AE60',label:'Ducto cístico'},{color:'#EF9F27',label:'Artéria cística / Triângulo de Calot'},{color:'#F9E79F',label:'Vesícula biliar'}]},
+  3:{title:'Canal inguinal — Herniorrafia',caption:'Vista anterior do canal inguinal. Estruturas a preservar. Triângulo de Hesselbach delimita o sítio de hérnia direta.',svg:`<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="380" height="260" rx="12" fill="#F0FAF6" stroke="#9FE1CB" stroke-width="1"/><path d="M40,240 Q210,200 380,220" fill="none" stroke="#85929E" stroke-width="4" stroke-linecap="round"/><text x="190" y="255" text-anchor="middle" font-size="11" fill="#566573" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Ligamento inguinal</text><ellipse cx="380" cy="225" rx="18" ry="12" fill="#BDC3C7" stroke="#99A3A4" stroke-width="1"/><text x="380" y="248" text-anchor="middle" font-size="10" fill="#566573" font-family="Plus Jakarta Sans,sans-serif">Espinha do púbis</text><ellipse cx="40" cy="238" rx="14" ry="10" fill="#BDC3C7" stroke="#99A3A4" stroke-width="1"/><text x="40" y="258" text-anchor="middle" font-size="10" fill="#566573" font-family="Plus Jakarta Sans,sans-serif">EIAS</text><ellipse cx="120" cy="170" rx="18" ry="12" fill="none" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="4 2"/><text x="80" y="158" text-anchor="middle" font-size="10" fill="#854F0B" font-family="Plus Jakarta Sans,sans-serif">Anel interno</text><ellipse cx="330" cy="205" rx="16" ry="11" fill="none" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="4 2"/><text x="355" y="195" text-anchor="middle" font-size="10" fill="#854F0B" font-family="Plus Jakarta Sans,sans-serif">Anel externo</text><path d="M120,178 Q220,190 330,213" fill="none" stroke="#E67E22" stroke-width="5" stroke-linecap="round" opacity="0.8"/><text x="220" y="180" text-anchor="middle" font-size="11" fill="#784212" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Cordão espermático</text><path d="M280,130 L380,210 L280,210 Z" fill="#3498DB" opacity="0.12" stroke="#2980B9" stroke-width="1.5" stroke-dasharray="5 3"/><text x="320" y="180" text-anchor="middle" font-size="10" fill="#1A5276" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Triângulo de</text><text x="320" y="193" text-anchor="middle" font-size="10" fill="#1A5276" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Hesselbach</text><line x1="280" y1="100" x2="280" y2="215" stroke="#EF9F27" stroke-width="2" stroke-dasharray="3 2"/><text x="258" y="118" text-anchor="middle" font-size="10" fill="#854F0B" font-family="Plus Jakarta Sans,sans-serif">V. epigástricos</text><rect x="150" y="155" width="170" height="55" rx="4" fill="#1D9E75" opacity="0.12" stroke="#0F6E56" stroke-width="1.5" stroke-dasharray="5 3"/><text x="235" y="138" text-anchor="middle" font-size="10" fill="#085041" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Posição da tela (Lichtenstein)</text><path d="M90,150 Q180,160 280,175" fill="none" stroke="#9B59B6" stroke-width="1.5" stroke-dasharray="3 2"/><text x="90" y="140" text-anchor="start" font-size="10" fill="#6C3483" font-family="Plus Jakarta Sans,sans-serif">N. ilioinguinal (preservar)</text></svg>`,legend:[{color:'#E67E22',label:'Cordão espermático'},{color:'#1D9E75',label:'Posição da tela'},{color:'#3498DB',label:'Triângulo de Hesselbach'},{color:'#9B59B6',label:'Nervo ilioinguinal'}]},
+  4:{title:'Cavidade abdominal — Laparotomia',caption:'Sequência de exploração sistemática por quadrantes na laparotomia exploradora.',svg:`<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg"><ellipse cx="210" cy="170" rx="185" ry="145" fill="#F0FAF6" stroke="#9FE1CB" stroke-width="1.5"/><path d="M60,60 Q180,45 290,75 Q295,120 260,135 Q190,145 100,130 Q55,110 60,60Z" fill="#1D9E75" opacity="0.2" stroke="#0F6E56" stroke-width="1"/><text x="170" y="98" text-anchor="middle" font-size="12" fill="#085041" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Fígado</text><ellipse cx="155" cy="148" rx="45" ry="30" fill="#F5CBA7" stroke="#E59866" stroke-width="1"/><text x="155" y="151" text-anchor="middle" font-size="11" fill="#784212" font-family="Plus Jakarta Sans,sans-serif">Estômago</text><ellipse cx="310" cy="108" rx="38" ry="28" fill="#A569BD" opacity="0.4" stroke="#7D3C98" stroke-width="1"/><text x="310" y="111" text-anchor="middle" font-size="11" fill="#4A235A" font-family="Plus Jakarta Sans,sans-serif">Baço</text><path d="M75,168 Q150,155 210,158 Q270,160 340,172" fill="none" stroke="#85929E" stroke-width="8" stroke-linecap="round" opacity="0.7"/><text x="210" y="150" text-anchor="middle" font-size="10" fill="#566573" font-family="Plus Jakarta Sans,sans-serif">Cólon transverso</text><path d="M130,190 Q160,200 190,185 Q220,170 250,185 Q280,200 260,215 Q240,230 200,225 Q160,220 140,210 Q125,200 130,190Z" fill="#EF9F27" opacity="0.4" stroke="#D4AC0D" stroke-width="1"/><text x="200" y="205" text-anchor="middle" font-size="11" fill="#7D6608" font-family="Plus Jakarta Sans,sans-serif">Int. delgado</text><path d="M340,172 Q355,200 350,240 Q345,270 330,280" fill="none" stroke="#85929E" stroke-width="8" stroke-linecap="round" opacity="0.7"/><path d="M75,168 Q65,200 68,240 Q70,265 80,278" fill="none" stroke="#85929E" stroke-width="8" stroke-linecap="round" opacity="0.7"/><ellipse cx="335" cy="268" rx="25" ry="18" fill="#F5CBA7" stroke="#E59866" stroke-width="1"/><text x="335" y="271" text-anchor="middle" font-size="10" fill="#784212" font-family="Plus Jakarta Sans,sans-serif">Ceco</text><circle cx="148" cy="178" r="6" fill="#EF9F27"/><text x="90" y="185" text-anchor="middle" font-size="10" fill="#854F0B" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Lig. Treitz</text><circle cx="170" cy="95" r="10" fill="#0F6E56" opacity="0.9"/><text x="170" y="99" text-anchor="middle" font-size="10" fill="#fff" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">1</text><circle cx="310" cy="108" r="10" fill="#0F6E56" opacity="0.9"/><text x="310" y="112" text-anchor="middle" font-size="10" fill="#fff" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">2</text><circle cx="155" cy="148" r="10" fill="#0F6E56" opacity="0.9"/><text x="155" y="152" text-anchor="middle" font-size="10" fill="#fff" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">3</text><circle cx="200" cy="205" r="10" fill="#0F6E56" opacity="0.9"/><text x="200" y="209" text-anchor="middle" font-size="10" fill="#fff" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">4</text><circle cx="210" cy="275" r="10" fill="#0F6E56" opacity="0.9"/><text x="210" y="279" text-anchor="middle" font-size="10" fill="#fff" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">5</text><text x="210" y="315" text-anchor="middle" font-size="10" fill="#999" font-family="Plus Jakarta Sans,sans-serif">① Fígado  ② Baço  ③ Estômago  ④ Int. delgado  ⑤ Pelve/Cólon</text></svg>`,legend:[{color:'#1D9E75',label:'Fígado'},{color:'#A569BD',label:'Baço'},{color:'#EF9F27',label:'Intestino delgado'},{color:'#85929E',label:'Cólon'}]},
+  5:{title:'Drenagem de Abscesso — Planos cutâneos',caption:'Corte transversal mostrando planos anatômicos e coleção purulenta.',svg:`<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="30" width="360" height="22" rx="4" fill="#FDEBD0" stroke="#E59866" stroke-width="1"/><text x="210" y="45" text-anchor="middle" font-size="11" fill="#784212" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Epiderme</text><rect x="30" y="52" width="360" height="30" fill="#FAD7A0" stroke="#E59866" stroke-width="0.5"/><text x="210" y="71" text-anchor="middle" font-size="11" fill="#784212" font-family="Plus Jakarta Sans,sans-serif">Derme</text><rect x="30" y="82" width="360" height="55" fill="#FDEBD0" stroke="#E59866" stroke-width="0.5"/><text x="70" y="113" text-anchor="middle" font-size="11" fill="#784212" font-family="Plus Jakarta Sans,sans-serif">Subcutâneo</text><rect x="30" y="137" width="360" height="14" fill="#AEB6BF" stroke="#85929E" stroke-width="0.5"/><text x="210" y="148" text-anchor="middle" font-size="11" fill="#2C3E50" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Fáscia</text><rect x="30" y="151" width="360" height="60" fill="#F1948A" stroke="#E74C3C" stroke-width="0.5" opacity="0.5"/><text x="210" y="185" text-anchor="middle" font-size="11" fill="#922B21" font-family="Plus Jakarta Sans,sans-serif">Músculo</text><ellipse cx="210" cy="108" rx="75" ry="32" fill="#EF9F27" opacity="0.25" stroke="#EF9F27" stroke-width="2"/><ellipse cx="210" cy="108" rx="60" ry="22" fill="#FDEAA7" opacity="0.8"/><text x="210" y="105" text-anchor="middle" font-size="12" fill="#7D6608" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Coleção purulenta</text><text x="210" y="118" text-anchor="middle" font-size="10" fill="#9A7D0A" font-family="Plus Jakarta Sans,sans-serif">(pus + debris)</text><line x1="210" y1="30" x2="210" y2="76" stroke="#0F6E56" stroke-width="2.5" stroke-dasharray="5 3"/><polygon points="210,76 205,65 215,65" fill="#0F6E56"/><text x="250" y="42" text-anchor="start" font-size="11" fill="#0F6E56" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Incisão (bisturi 11)</text><path d="M155,100 Q148,118 155,135" fill="none" stroke="#1D9E75" stroke-width="3" stroke-dasharray="5 3" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-size="10" fill="#085041" font-family="Plus Jakarta Sans,sans-serif">Dreno de Penrose</text></svg>`,legend:[{color:'#EF9F27',label:'Coleção purulenta'},{color:'#0F6E56',label:'Linha de incisão'},{color:'#1D9E75',label:'Dreno de Penrose'},{color:'#AEB6BF',label:'Fáscia'}]},
+  6:{title:'Pescoço — Traqueostomia',caption:'Vista anterior do pescoço. Incisão entre o 2° e 3° anel traqueal.',svg:`<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg"><path d="M100,20 Q210,10 320,20 L330,280 Q210,295 90,280 Z" fill="#F0FAF6" stroke="#9FE1CB" stroke-width="1.5"/><path d="M145,70 Q210,55 275,70 L265,130 Q210,140 155,130 Z" fill="#AEB6BF" opacity="0.5" stroke="#7F8C8D" stroke-width="1.5"/><text x="210" y="100" text-anchor="middle" font-size="12" fill="#2C3E50" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Cart. tireóidea</text><ellipse cx="210" cy="148" rx="40" ry="14" fill="#BDC3C7" stroke="#7F8C8D" stroke-width="1.5"/><text x="210" y="152" text-anchor="middle" font-size="11" fill="#2C3E50" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Cricoide</text><rect x="178" y="163" width="64" height="16" rx="4" fill="#D5DBDB" stroke="#7F8C8D" stroke-width="1"/><text x="210" y="175" text-anchor="middle" font-size="10" fill="#566573" font-family="Plus Jakarta Sans,sans-serif">1° anel</text><rect x="178" y="182" width="64" height="16" rx="4" fill="#D5DBDB" stroke="#7F8C8D" stroke-width="1"/><text x="210" y="194" text-anchor="middle" font-size="10" fill="#566573" font-family="Plus Jakarta Sans,sans-serif">2° anel</text><rect x="178" y="201" width="64" height="16" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/><text x="210" y="213" text-anchor="middle" font-size="10" fill="#085041" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">3° anel ← incisão</text><rect x="178" y="220" width="64" height="16" rx="4" fill="#D5DBDB" stroke="#7F8C8D" stroke-width="1"/><text x="210" y="232" text-anchor="middle" font-size="10" fill="#566573" font-family="Plus Jakarta Sans,sans-serif">4° anel</text><path d="M145,148 Q168,140 178,165 Q168,185 148,182 Q130,170 145,148Z" fill="#EF9F27" opacity="0.2" stroke="#EF9F27" stroke-width="1"/><path d="M275,148 Q255,140 242,165 Q252,185 272,182 Q290,170 275,148Z" fill="#EF9F27" opacity="0.2" stroke="#EF9F27" stroke-width="1"/><text x="140" y="165" text-anchor="middle" font-size="10" fill="#854F0B" font-family="Plus Jakarta Sans,sans-serif">Lóbo</text><text x="140" y="176" text-anchor="middle" font-size="10" fill="#854F0B" font-family="Plus Jakarta Sans,sans-serif">tireoidiano</text><path d="M178,210 Q155,220 145,240 Q140,255 155,260 Q170,265 185,255 L185,238 L210,238" fill="none" stroke="#1D9E75" stroke-width="4" stroke-linecap="round"/><text x="120" y="252" text-anchor="middle" font-size="10" fill="#085041" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Cânula</text><line x1="155" y1="165" x2="265" y2="165" stroke="#0F6E56" stroke-width="2" stroke-dasharray="6 3"/><text x="310" y="160" text-anchor="start" font-size="10" fill="#085041" font-family="Plus Jakarta Sans,sans-serif">Incisão cutânea</text></svg>`,legend:[{color:'#AEB6BF',label:'Cartilagem tireóidea'},{color:'#D5DBDB',label:'Anéis traqueais'},{color:'#0F6E56',label:'Local de incisão'},{color:'#1D9E75',label:'Cânula de traqueostomia'}]}
+};
+
+const procedures=[
+  {id:1,name:'Apendicectomia',tag:'emergencia',desc:'Remoção cirúrgica do apêndice vermiforme por apendicite aguda.',steps:[{title:'Anestesia e posicionamento',desc:'Anestesia geral. Paciente em decúbito dorsal com leve inclinação para a esquerda.'},{title:'Incisão de McBurney',desc:'Incisão oblíqua no ponto de McBurney (1/3 externo da linha espinha ilíaca - umbigo). 4-6 cm.'},{title:'Abertura da parede',desc:'Divulsão do oblíquo externo, oblíquo interno e transverso. Abertura do peritônio com pinças.'},{title:'Identificação do apêndice',desc:'Localizar a tenia livre do ceco e seguir até a base apendicular.'},{title:'Ligadura do mesoápendice',desc:'Clampeamento e ligadura do mesoapêndice com fio absorvível 2-0.'},{title:'Ligadura e secção',desc:'Clampeamento da base. Ligadura dupla com Vicryl 2-0. Secção entre as ligaduras.'},{title:'Fechamento por planos',desc:'Fechamento do peritônio, fáscia e pele. Fio absorvível para planos profundos, monocryl ou grampos para pele.'}],alert:'⚠️ Em caso de perfuração: lavar cavidade com SF 0,9%, considerar drenagem e antibióticoterapia prolongada (Metronidazol + Ceftriaxona).',materiais:['Bisturi 22','Pinça de Kocher ×2','Afastador de Farabeuf','Fio Vicryl 2-0','Fio monocryl 3-0']},
+  {id:2,name:'Colecistectomia Laparoscópica',tag:'laparoscopia',desc:'Remoção da vesícula biliar por videolaparoscopia. Padrão-ouro para colelitíase.',steps:[{title:'Pneumoperitônio',desc:'Agulha de Veress periumbilical. Insuflação com CO₂ até 12-15 mmHg.'},{title:'Colocação dos trocáteres',desc:'10mm umbilical (câmera), 5mm epigástrico, 5mm hipocôndrio direito ×2.'},{title:'Exposição do triângulo de Calot',desc:'Tração cranial da vesícula. Dissecção do peritônio no triângulo de Calot. Visão crítica de segurança (CVS).'},{title:'Visão crítica de segurança',desc:'Duas estruturas entrando na vesícula biliar. 1/3 inferior do leito vesicular dissecado. Obrigatório antes de clipar.'},{title:'Clipagem e secção',desc:'Clip duplo no ducto cístico (2 proximal, 1 distal). Clip duplo na artéria cística. Secção.'},{title:'Dissecção do leito',desc:'Dissecção do leito hepático com gancho de coagulação. Hemostasia cuidadosa.'},{title:'Extração e fechamento',desc:'Extração pela porta umbilical em endobag. Revisão de hemostasia. Retirada de trocáteres.'}],alert:'⚠️ Nunca clipar estrutura sem atingir Visão Crítica de Segurança (CVS). Principal causa de lesão de via biliar.',materiais:['Trocar 10mm ×1','Trocar 5mm ×3','Clipador laparoscópico','Gancho de coagulação','Endobag']},
+  {id:3,name:'Herniorrafia Inguinal',tag:'eletivo',desc:'Correção de hérnia inguinal. Técnica de Lichtenstein (tela) é a mais utilizada.',steps:[{title:'Incisão inguinal',desc:'Incisão oblíqua de 5-7 cm, 2 cm acima do ligamento inguinal, do anel interno à espinha púbica.'},{title:'Abertura da fáscia',desc:'Identificação e abertura da aponeurose do oblíquo externo. Preservar nervo ilioinguinal.'},{title:'Dissecção do cordão',desc:'Isolamento do cordão espermático com dedo ou afastador de Penrose.'},{title:'Identificação e redução',desc:'Localizar o saco herniário. Reduzir o conteúdo. Ligadura alta do saco (indireto).'},{title:'Fixação da tela (Lichtenstein)',desc:'Tela de polipropileno 6×11 cm. Fixar com Prolene 2-0 no periósteo do tubérculo do púbis e ligamento inguinal.'},{title:'Fechamento',desc:'Sutura da aponeurose do oblíquo externo. Subcutâneo com vicryl 3-0. Pele com monocryl intradérmico.'}],alert:'⚠️ Identificar e preservar: nervo ilioinguinal, nervo genitofemoral, vasos espermáticos e deferente.',materiais:['Tela de polipropileno','Fio Prolene 2-0','Fio Vicryl 3-0','Afastador de Farabeuf','Pinça de Allis']},
+  {id:4,name:'Laparotomia Exploradora',tag:'emergencia',desc:'Exploração da cavidade abdominal em situações de urgência/emergência.',steps:[{title:'Incisão mediana',desc:'Incisão longitudinal desde o processo xifoide até o púbis. Rápida e permite ampla exposição.'},{title:'Exploração sistemática',desc:'Exploração por quadrantes: fígado, baço, estômago, intestino delgado (rotacionando mesentério), cólon, pelve.'},{title:'Controle de sangramento',desc:'Compressão manual inicialmente. Clipagem ou ligadura de vasos. Packing se necessário.'},{title:'Identificação de lesões',desc:'Examinar todos os órgãos sistematicamente. Não negligenciar face posterior dos órgãos.'},{title:'Damage Control',desc:'Se instabilidade hemodinâmica: packing, fechamento temporário (Bogotá bag), UTI, reoperação 48-72h.'},{title:'Fechamento',desc:'Lavagem com SF. Síntese total com PDS loop 1. Pele com grampos se contaminado.'}],alert:'⚠️ ATLS: controle de hemorragia antes de exploração detalhada. Damage Control Surgery em paciente instável.',materiais:['Afastador de Balfour','Afastador de Richardson','Pinça de Doyen','PDS Loop 1','Compressa abdominal']},
+  {id:5,name:'Drenagem de Abscesso',tag:'emergencia',desc:'Incisão e drenagem de coleção purulenta superficial.',steps:[{title:'Anestesia local',desc:'Lidocaína 1-2% sem vasoconstritor ao redor da lesão. Nunca injetar no centro do abscesso.'},{title:'Incisão',desc:'Incisão sobre o ponto de flutuação, no eixo maior da lesão. Bisturi 11 ou 15.'},{title:'Drenagem e exploração',desc:'Drenagem do conteúdo purulento. Explorar toda a cavidade com dedo ou pinça de Kelly para romper septos.'},{title:'Irrigação',desc:'Irrigação abundante com SF 0,9% até retorno claro.'},{title:'Curatagem e drenagem',desc:'Curetagem das paredes. Colocar dreno de Penrose ou gaze iodoformada se cavidade ampla.'},{title:'Curativo aberto',desc:'Não suturar primariamente. Curativo aberto com troca diária até granulação.'}],alert:'⚠️ Não puncionar coleções em face/triângulo perigoso sem avaliação especializada (risco de trombose de seio cavernoso).',materiais:['Bisturi 11','Pinça Kelly','Dreno de Penrose','SF 0,9% 500ml','Gaze iodoformada']},
+  {id:6,name:'Traqueostomia',tag:'emergencia',desc:'Criação de acesso cirúrgico à traqueia para via aérea definitiva.',steps:[{title:'Posicionamento',desc:'Extensão do pescoço com coxim sob os ombros. Identificar cartilagem cricoide e traqueia.'},{title:'Incisão horizontal',desc:'Incisão transversa 2 cm abaixo da cartilagem cricoide. 4-5 cm de extensão.'},{title:'Dissecção por planos',desc:'Divulsão dos músculos pré-tireoidianos na linha média. Expor a traqueia.'},{title:'Abertura traqueal',desc:'Incisão entre o 2° e 3° anel traqueal. Retalho de Björk ou janela circular.'},{title:'Inserção da cânula',desc:'Inserir cânula de traqueostomia nº 7-8. Insuflar cuff até 20-25 cmH₂O.'},{title:'Fixação',desc:'Fixar com cadarço ao redor do pescoço. Confirmar posição com ausculta e capnografia.'}],alert:'⚠️ Complicação imediata: pneumotórax, hemorragia, falsa via. Confirmar SEMPRE com capnografia antes de fixar.',materiais:['Cânula de traqueostomia 7-8','Afastador de Farabeuf','Gancho de traqueia','Fio Vicryl 3-0']}
+];
+
+const suturas=[
+  {name:'Simples interrompida',badge:'Básica',desc:'Ponto isolado, versátil. Permite remover pontos individuais se infecção.',indicacao:'Pele, fáscia, fechamento de feridas',fio:'Nylon 3-0 a 5-0',svg:`<svg class="sutura-svg" viewBox="0 0 200 60"><rect x="15" y="27" width="170" height="6" rx="3" fill="#E1F5EE"/><path d="M40,30 Q50,10 60,30" stroke="#0F6E56" stroke-width="1.5" fill="none"/><path d="M80,30 Q90,10 100,30" stroke="#0F6E56" stroke-width="1.5" fill="none"/><path d="M120,30 Q130,10 140,30" stroke="#0F6E56" stroke-width="1.5" fill="none"/></svg>`},
+  {name:'Chuleio simples',badge:'Contínua',desc:'Sutura contínua rápida. Boa para fechamentos longos.',indicacao:'Pele, subcutâneo, fáscia',fio:'Nylon 3-0, Monocryl',svg:`<svg class="sutura-svg" viewBox="0 0 200 60"><rect x="15" y="27" width="170" height="6" rx="3" fill="#E1F5EE"/><path d="M30,20 L50,40 L70,20 L90,40 L110,20 L130,40 L150,20 L170,40" stroke="#0F6E56" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`},
+  {name:'Ponto em U horizontal',badge:'Tensão',desc:'Distribui tensão em maior área. Cuidado com isquemia.',indicacao:'Fáscia, aponeurose, laparotomia',fio:'PDS 1, Prolene 0',svg:`<svg class="sutura-svg" viewBox="0 0 200 60"><rect x="15" y="27" width="170" height="6" rx="3" fill="#E1F5EE"/><path d="M40,15 L40,30 L80,30 L80,15" stroke="#0F6E56" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M110,15 L110,30 L150,30 L150,15" stroke="#0F6E56" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`},
+  {name:'Intradérmica',badge:'Estética',desc:'Excelente resultado estético. Só para feridas sem tensão.',indicacao:'Pele (estética), cirurgia eletiva',fio:'Monocryl 4-0, Vicryl Rapide 4-0',svg:`<svg class="sutura-svg" viewBox="0 0 200 60"><rect x="15" y="28" width="170" height="5" rx="2.5" fill="#E1F5EE"/><path d="M30,30 Q50,22 70,30 Q90,38 110,30 Q130,22 150,30 Q165,36 175,30" stroke="#0F6E56" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`},
+  {name:'Ponto em X',badge:'Hemostasia',desc:'Ótimo para hemostasia de vasos em parênquima friável.',indicacao:'Hemostasia hepática, esplênica, muscular',fio:'Vicryl 2-0, PDS 2-0',svg:`<svg class="sutura-svg" viewBox="0 0 200 60"><rect x="15" y="27" width="170" height="6" rx="3" fill="#E1F5EE"/><path d="M60,15 L100,45 M100,15 L60,45" stroke="#0F6E56" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M110,15 L150,45 M150,15 L110,45" stroke="#0F6E56" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`},
+  {name:'Donati (vertical em U)',badge:'Eversão',desc:'Garante excelente eversão das bordas.',indicacao:'Face, couro cabeludo, anastomoses',fio:'Nylon 3-0, Prolene 3-0',svg:`<svg class="sutura-svg" viewBox="0 0 200 60"><rect x="15" y="27" width="170" height="6" rx="3" fill="#E1F5EE"/><path d="M60,15 L60,45 Q75,55 90,45 L90,15 Q75,5 60,15 Z" stroke="#0F6E56" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M110,20 L110,40 Q120,48 130,40 L130,20 Q120,12 110,20 Z" stroke="#0F6E56" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`}
+];
+
+const defaultProtocols=[
+  {id:'hosp1',name:'Pré-Operatório Geral — Protocolo do Hospital',urgencia:'Hospital',hospital:true,sections:true,items:[
+    {section:'📋 História Clínica',label:'Anamnese',val:'Anamnese completa com doenças associadas, hemotransfusões prévias e passado cirúrgico.'},
+    {section:'📋 História Clínica',label:'Hábitos e alergias',val:'Tabagismo, etilismo, alergias medicamentosas e uso de fármacos em curso.'},
+    {section:'📋 História Clínica',label:'Cessação do tabagismo',val:'Obrigatória em cirurgias de hérnias (mín. 45 dias antes). Desejável nas demais (mín. 30 dias antes).'},
+    {section:'📋 História Clínica',label:'Obesidade',val:'Grau I ou acima: informar risco aumentado e estimular perda de peso. Hérnia: atingir peso adequado é obrigatório.'},
+    {section:'🔬 Avaliações Pré-operatórias',label:'Exame físico',val:'Exame físico completo incluindo toque retal.'},
+    {section:'🔬 Avaliações Pré-operatórias',label:'Avaliações especializadas',val:'Avaliação nutricional e avaliação cárdio-respiratória.'},
+    {section:'🧪 Exames Pré-operatórios',label:'Laboratoriais',val:'Hemograma, coagulograma, glicemia, ureia, creatinina, tipagem sanguínea.'},
+    {section:'🧪 Exames Pré-operatórios',label:'Sorologias',val:'HBsAg, anti-HBs, anti-HBcIgG, anti-HCV, anti-HIV.'},
+    {section:'🧪 Exames Pré-operatórios',label:'Outros exames',val:'Parasitológico de fezes, sumário de urina, Rx de tórax, ECG e risco cirúrgico (≥ 40 anos ou sintomáticos).'},
+    {section:'🧪 Exames Pré-operatórios',label:'Atenção',val:'Exames alterados na emissão da guia devem ser repetidos na internação.'},
+    {section:'⚙️ Preparo Pré-operatório',label:'Jejum',val:'Mínimo de 6h. Exceção: líquidos sem resíduos até 2h antes.'},
+    {section:'⚙️ Preparo Pré-operatório',label:'Acesso venoso',val:'Acesso venoso central em cirurgias de grande porte.'},
+    {section:'⚙️ Preparo Pré-operatório',label:'Reserva de sangue',val:'Quando necessária, reservar antes da internação.'},
+    {section:'⚙️ Preparo Pré-operatório',label:'Tricotomia',val:'Realizar antes de ir ao centro cirúrgico ou no próprio CC. ⚠️ Tricotomia inguinal feita em casa com intervalo > 24h: cirurgia suspensa — não internar.'},
+    {section:'⚙️ Preparo Pré-operatório',label:'Outras medidas',val:'Urinar antes de ir ao CC. Profilaxia de TVP se indicada. Fisioterapia respiratória (grande porte). Ansiolítico se necessário. Confirmar visita pré-anestésica.'},
+    {section:'⚙️ Preparo Pré-operatório',label:'Degermação',val:'Degermação na SO. Campo operatório com o mesmo produto usado na degermação.'},
+    {section:'🏥 Cuidados Pós-operatórios',label:'Monitorização',val:'Exame físico diário (incluindo FO). Observar FC, FR, PA, temperatura e diurese.'},
+    {section:'🏥 Cuidados Pós-operatórios',label:'Débitos',val:'Monitorar débitos de SNG, drenos e demais dispositivos.'},
+    {section:'🏥 Cuidados Pós-operatórios',label:'Mobilização',val:'Deambulação precoce. Fisioterapia respiratória em cirurgias de grande porte.'},
+    {section:'🏥 Cuidados Pós-operatórios',label:'Acompanhante',val:'Acompanhante no leito somente em casos especiais.'}
+  ]},
+  {id:'p1',name:'Preparo Pré-Operatório (ERAS)',urgencia:'Eletivo',hospital:false,items:[{label:'Jejum líquidos',val:'2h antes (líquidos claros). Sólidos: 6h.'},{label:'CHO pré-op',val:'Bebida carboidratada 200ml 2h antes.'},{label:'ATB profilático',val:'Cefazolina 2g IV 30-60 min antes da incisão.'},{label:'Tricotomia',val:'Clipagem no local da incisão. No dia da cirurgia.'},{label:'TVP profilaxia',val:'Heparina 5.000 UI SC 2h antes OU HBPM + meia elástica.'}]},
+  {id:'p2',name:'Sepse Abdominal — Bundle 3h',urgencia:'Emergência',hospital:false,items:[{label:'1. Lactato',val:'Colher lactato sérico. Se > 2 mmol/L: hipoperfusão.'},{label:'2. Hemoculturas',val:'2 pares ANTES do ATB.'},{label:'3. ATB empírico',val:'Pip-tazobactam 4,5g IV + Metronidazol 500mg IV.'},{label:'4. Fluidos',val:'Cristaloide 30 ml/kg se hipotensão ou lactato ≥ 4.'},{label:'5. Controle do foco',val:'Cirurgia ou drenagem em até 12h.'},{label:'6. Vasopressores',val:'Noradrenalina se PAM < 65 após fluidos.'}]},
+  {id:'p3',name:'Profilaxia Antibiótica',urgencia:'Geral',hospital:false,items:[{label:'Hérnia limpa',val:'Cefazolina 1-2g IV (com tela).'},{label:'Colecistectomia',val:'Cefazolina 1-2g IV. Dose única.'},{label:'Apendicectomia',val:'Cefazolina + Metronidazol. Pós-op só se perfurada.'},{label:'Colo-retal',val:'Cefazolina + Metronidazol IV + preparo mecânico.'},{label:'Redose intraop',val:'Repetir cefazolina a cada 4h ou perda > 1,5L.'}]},
+  {id:'p4',name:'Pós-Operatório Imediato',urgencia:'Geral',hospital:false,items:[{label:'Analgesia',val:'Dipirona 1g/6h + Cetoprofeno 100mg/12h + Morfina SOS.'},{label:'Mobilização',val:'ERAS: sentar em 6h, deambular em 24h.'},{label:'Dieta',val:'Líquida em 6h pós-op eletivo de cólon.'},{label:'SVD',val:'Retirar em 24h salvo complicações.'}]}
+];
+
+let customProtocols=JSON.parse(localStorage.getItem('custom_protocols')||'[]');
+let editorItems=[];let currentFilter='todos';
+function allProtocols(){return[...defaultProtocols,...customProtocols];}
+function saveCustom(){try{localStorage.setItem('custom_protocols',JSON.stringify(customProtocols));}catch(e){}}
+
+const TAGS=['procedimentos','suturas','protocolos','anatomia','classificacoes'];
+function showTab(tab){
+  TAGS.forEach(t=>{document.getElementById('tab-'+t).style.display=t===tab?'':'none';});
+  document.querySelectorAll('.nav button').forEach((b,i)=>{b.classList.toggle('active',TAGS[i]===tab);});
+  if(tab==='suturas')renderSuturas();
+  if(tab==='protocolos')renderProtocols();
+  if(tab==='anatomia')renderAnat();
+}
+
+const tagMap={'emergencia':'emerg','laparoscopia':'lap','eletivo':''};
+const iconSvg=`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`;
+
+function setFilter(f,btn){currentFilter=f;document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');filterProcs('');document.querySelector('.search-wrap input').value='';}
+function filterProcs(q){
+  const grid=document.getElementById('proc-grid');
+  const filtered=procedures.filter(p=>(currentFilter==='todos'||p.tag===currentFilter)&&(!q||p.name.toLowerCase().includes(q.toLowerCase())));
+  if(!filtered.length){grid.innerHTML='<p style="color:var(--muted);font-size:13px;padding:10px 0">Nenhum procedimento encontrado.</p>';return;}
+  grid.innerHTML=filtered.map(p=>`<div class="proc-card" onclick="showDetail(${p.id})"><div class="pc-icon">${iconSvg}</div><h3>${p.name}</h3><span class="tag ${tagMap[p.tag]||''}">${p.tag}</span><p>${p.desc.substring(0,65)}...</p></div>`).join('');
+}
+
+const colecSteps=[
+  {titulo:'Indicação',items:['Colelitíase sintomática','Colecistite aguda (< 72h ou após resolução)','Coledocolitíase (pós-CPRE)','Pólipo vesicular > 1 cm ou crescimento > 2 mm/ano','Vesícula em porcelana (seletivo)'],alerta:null},
+  {titulo:'Preparo pré-operatório',items:['Jejum: sólidos 6h, líquidos claros 2h','ATB profilaxia: Cefazolina 2g IV 30-60 min antes','Revisão de coagulograma e função hepática','Consentimento informado com riscos de conversão','CPRE pré-op se coledocolitíase confirmada'],alerta:['Suspender anticoagulantes conforme protocolo','Avaliar Child-Pugh se hepatopatia']},
+  {titulo:'Posicionamento e acesso',items:['Decúbito dorsal, Trendelenburg reverso 15-20°','Cirurgião entre as pernas ou à esquerda do paciente','Monitorização padrão + capnografia','Sonda vesical se cirurgia > 2h ou antecipação de dificuldade'],alerta:null},
+  {titulo:'Pneumoperitônio',items:['Técnica aberta (Hasson) ou fechada (Veress)','Agulha de Veress: fossa ilíaca esquerda ou periumbilical','Pressão inicial de insuflação: verificar < 8 mmHg (Veress bem posicionado)','Pressão de trabalho: 12-15 mmHg','CO₂ aquecido e umidificado se disponível'],alerta:['Pressão inicial > 10 mmHg: reposicionar agulha','Enfisema subcutâneo: converter para técnica aberta']},
+  {titulo:'Colocação dos trocáteres',items:['T1 (10-12mm): periumbilical — câmera 30°','T2 (5mm): epigástrico — instrumento de tração','T3 (5mm): hipocôndrio direito anterior — dissecção','T4 (5mm): hipocôndrio direito lateral — tração','Verificar hemostasia dos sítios de punção'],alerta:null},
+  {titulo:'Exposição da vesícula',items:['Trendelenburg reverso + rotação lateral esquerda','Pinça T2 → fundo da vesícula → tração cranial (sentido do ombro direito)','Pinça T3 → infundíbulo → tração lateral e inferior','Expor superfície inferior do fígado e hilo hepático'],alerta:['Não traccionar pelo ducto cístico','Não iniciar dissecção nesta fase']},
+  {titulo:'Dissecção do triângulo de Calot',items:['Iniciar pelo peritônio posterior do infundíbulo','Divulsão romba com gancho desligado ou dissector','Identificar o "giro" do infundíbulo para o ducto','Dissecar peritônio anterior — sentido anti-horário','Limpar tecido areolar até expor as 2 estruturas'],alerta:['Nunca clipar estrutura com gordura aderida','Sangramento = parar e reavaliar visibilidade']},
+  {titulo:'Visão Crítica de Segurança (CVS)',items:['CRITÉRIO 1: apenas 2 estruturas entrando na vesícula','CRITÉRIO 2: 1/3 inferior do leito hepático vesicular dissecado e limpo','CRITÉRIO 3: triângulo hepatocístico completamente desgordurizado','Documentar CVS com imagem ou vídeo antes de clipar'],alerta:['CVS não atingida → NÃO clipar → avaliar colangiografia ou conversão','Dúvida anatômica = converter sem hesitar']},
+  {titulo:'Colangiografia intraoperatória (seletivo)',items:['Indicar se: coledocolitíase suspeita, anatomia duvidosa, enzimas hepáticas alteradas','Clipar ducto cístico proximalmente (1 clip)','Realizar cistotomia e introduzir catéter de colangio','Injetar contraste sob fluoroscopia','Confirmar: ducto cístico, ducto hepático comum, via biliar principal, contraste em duodeno'],alerta:['Coledocolitíase confirmada: CPRE pós-op ou exploração videolaparoscópica']},
+  {titulo:'Clipagem do ducto cístico',items:['Confirmar CVS antes de clipar','Clip proximal 1 (mais próximo do ducto hepático comum)','Clip proximal 2 (2-3mm do clip 1)','Clip distal 1 (na vesícula, suficiente para secção segura)','Verificar posição dos clips sem tensão'],alerta:['Ducto cístico largo (> 5mm): considerar ligadura com fio','Nunca clipar estrutura que não foi completamente individualizada']},
+  {titulo:'Clipagem da artéria cística',items:['Identificar artéria após CVS confirmada','Artéria cística típica: ramo posterior direito da hepática direita','2 clips proximais + 1 distal','Confirmar ausência de pulsação residual além dos clips','Secção com tesoura fria ou gancho (mínimo eletrocautério próximo ao fígado)'],alerta:['Artéria dupla é variação comum — identificar ambas','Clip inseguro → ligadura com fio absorvível 3-0']},
+  {titulo:'Dissecção do leito hepático',items:['Sentido caudal → cranial ou infundíbulo → fundo','Gancho monopolar em coagulação: potência 30-35W','Manter plano subseroso — entre serosa da vesícula e parênquima','Hemostasia progressiva — não aguardar acúmulo de sangramento','Verificar ausência de extravasamento biliar durante dissecção'],alerta:['Perfuração da vesícula: aspirar bile imediatamente, recuperar cálculos','Sangramento do leito: compressa + revisão do plano']},
+  {titulo:'Revisão da hemostasia',items:['Irrigar cavidade com SF 37°C','Revisar sítios de T2, T3, T4','Revisar leito hepático com campo branco','Verificar clips do ducto e artéria cística','Teste de Hasson: reduzir pressão para 8 mmHg e revisar sangramento oculto'],alerta:['Bile no campo: verificar clip do ducto e integridade do leito','Sangramento do clip: reclipagem ou sutura laparoscópica']},
+  {titulo:'Extração da vesícula',items:['Introduzir endobag pelo T1 (umbilical 10mm)','Introduzir vesícula no bag com pinça','Fechar o bag antes de tracionar','Extrair pelo T1 com movimentos de rotação','Ampliar fasciotomia se necessário (não rasgar cálculos)'],alerta:['Derramamento de cálculos: irrigar e recuperar — não abandonar no abdome','Vesícula volumosa: aspirar bile e fragmentar antes da extração']},
+  {titulo:'Revisão final e fechamento',items:['Inspecionar cavidade em posição neutra','Retirada dos trocáteres sob visão direta','Desinsuflar CO₂ completamente (previne dor no ombro)','Fasciotomia do T1 (10mm): sutura com PDS 1 ou Vicryl 0','Pele: sutura intradérmica Monocryl 4-0 ou steri-strips'],alerta:['Dreno sub-hepático: não rotina — indicar apenas se dúvida de hemostasia ou fístula biliar','Não fechar fasciotomias de 5mm em adultos sem obesidade']},
+  {titulo:'Pós-operatório imediato',items:['Dieta líquida 2-4h pós-anestesia se sem complicações','Deambulação precoce: 4-6h pós-op','Analgesia: dipirona 1g/6h + cetoprofeno 100mg/12h + ondansetrona SOS','Alta hospitalar: D0 ou D1 em laparoscopia eletiva sem complicações','Retorno ambulatorial: 7-10 dias'],alerta:['Dor desproporcional, febre > 38,5°C ou icterícia: investigar complicação biliar','US abdominal se suspeita de coleção ou fístula biliar']}
+];
+
+let colecStep=0;
+
+function renderColecStep(idx){
+  const s=colecSteps[idx];
+  const total=colecSteps.length;
+  const pct=Math.round(((idx+1)/total)*100);
+  const card=document.getElementById('stepper-card');
+  if(card){card.classList.add('fade');setTimeout(()=>{_drawColecStep(idx,pct,total);card.classList.remove('fade');},180);}
+  else{_drawColecStep(idx,pct,total);}
+}
+
+function _drawColecStep(idx,pct,total){
+  const s=colecSteps[idx];
+  const alertHtml=s.alerta?`<div class="stepper-alert"><div class="stepper-alert-title">Atenção</div><ul>${s.alerta.map(a=>`<li>${a}</li>`).join('')}</ul></div>`:'';
+  document.getElementById('stepper-fill').style.width=pct+'%';
+  document.getElementById('stepper-counter').textContent=`Etapa ${idx+1} de ${total}`;
+  document.getElementById('stepper-pct').textContent=pct+'%';
+  document.getElementById('stepper-card').innerHTML=`<div class="stepper-etapa-tag">Etapa ${idx+1}</div><h3>${s.titulo}</h3><ul class="stepper-bullets">${s.items.map(i=>`<li>${i}</li>`).join('')}</ul>${alertHtml}`;
+  document.getElementById('btn-prev').disabled=idx===0;
+  document.getElementById('btn-next').textContent=idx===total-1?'Concluir ✓':'Próximo →';
+  document.getElementById('btn-next').style.background=idx===total-1?'#085041':'var(--teal)';
+  document.querySelectorAll('.stepper-dot').forEach((d,i)=>{d.className='stepper-dot'+(i===idx?' active':i<idx?' done':'');});
+}
+
+function colecNext(){
+  if(colecStep<colecSteps.length-1){colecStep++;renderColecStep(colecStep);}
+  else{showToast('Colecistectomia concluída ✓');}
+}
+function colecPrev(){if(colecStep>0){colecStep--;renderColecStep(colecStep);}}
+function colecGoTo(i){colecStep=i;renderColecStep(colecStep);}
+
+function showDetail(id){
+  const p=procedures.find(x=>x.id===id);const d=diagrams[id];
+  document.getElementById('list-view').style.display='none';
+  const dv=document.getElementById('detail-view');dv.style.display='';
+
+  if(id===2){
+    colecStep=0;
+    const dots=colecSteps.map((_,i)=>`<div class="stepper-dot${i===0?' active':''}" onclick="colecGoTo(${i})"></div>`).join('');
+    dv.innerHTML=`<div class="detail">
+      <div class="detail-header">
+        <div class="detail-header-top">
+          <div>
+            <h2>${p.name}</h2>
+            <p>${p.desc}</p>
+          </div>
+          <button class="back-btn" onclick="backToList()">← Voltar</button>
+        </div>
+      </div>
+      <div class="stepper-wrap">
+        <div class="stepper-progress">
+          <div class="stepper-meta">
+            <span class="stepper-counter" id="stepper-counter">Etapa 1 de ${colecSteps.length}</span>
+            <span class="stepper-pct" id="stepper-pct">6%</span>
+          </div>
+          <div class="stepper-track"><div class="stepper-fill" id="stepper-fill" style="width:6%"></div></div>
+        </div>
+        <div class="stepper-card" id="stepper-card"></div>
+        <div class="stepper-nav">
+          <button class="stepper-nav-btn prev" id="btn-prev" onclick="colecPrev()" disabled>← Voltar</button>
+          <button class="stepper-nav-btn next" id="btn-next" onclick="colecNext()">Próximo →</button>
+        </div>
+        <div class="stepper-dots" id="stepper-dots">${dots}</div>
+        <div class="rx-btn-wrap">
+          <button class="rx-btn" onclick="gerarPrescricao()">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <div><div>Gerar Prescrição Pós-op</div><div class="rx-btn-sub">PDF · Colecistectomia VLP</div></div>
+          </button>
+        </div>
+      </div>
+    </div>`;
+    _drawColecStep(0,6,colecSteps.length);
+    return;
+  }
+
+  const legendHtml=d?d.legend.map(l=>`<div class="legend-item"><div class="legend-dot" style="background:${l.color}"></div><span>${l.label}</span></div>`).join(''):'';
+  dv.innerHTML=`<div class="detail"><div class="detail-header"><div class="detail-header-top"><div><h2>${p.name}</h2><p>${p.desc}</p></div><button class="back-btn" onclick="backToList()">← Voltar</button></div></div><div class="detail-tabs"><button class="detail-tab active" onclick="switchPanel('passo')">Passo a passo</button>${d?`<button class="detail-tab" onclick="switchPanel('diagrama')">Diagrama</button>`:''}<button class="detail-tab" onclick="switchPanel('materiais')">Materiais</button></div><div id="panel-passo" class="detail-panel active">${p.alert?`<div class="alert-box">${p.alert}</div>`:''}<ul class="steps">${p.steps.map((s,i)=>`<li class="step"><div class="step-num">${i+1}</div><div class="step-content"><h4>${s.title}</h4><p>${s.desc}</p></div></li>`).join('')}</ul></div>${d?`<div id="panel-diagrama" class="detail-panel"><p style="font-size:13px;font-weight:600;color:var(--teal);margin-bottom:10px">${d.title}</p><div class="diag-wrap">${d.svg}<p class="diag-caption">${d.caption}</p><div class="diag-legend">${legendHtml}</div></div></div>`:''}<div id="panel-materiais" class="detail-panel">${p.materiais?`<div class="mat-wrap"><p class="mlabel">Materiais necessários</p><div class="mat-tags">${p.materiais.map(m=>`<span class="mat-tag">${m}</span>`).join('')}</div></div>`:'<p style="color:var(--muted);font-size:13px">Sem lista cadastrada.</p>'}</div></div>`;
+}
+
+function switchPanel(name){
+  document.querySelectorAll('.detail-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.detail-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  event.target.classList.add('active');
+}
+function backToList(){document.getElementById('list-view').style.display='';document.getElementById('detail-view').style.display='none';}
+
+function renderSuturas(){
+  document.getElementById('sutura-grid').innerHTML=suturas.map(s=>`<div class="sutura-card"><h3>${s.name} <span class="badge">${s.badge}</span></h3><div class="viz">${s.svg}</div><p style="margin-bottom:4px">${s.desc}</p><p><strong style="color:var(--teal)">Indicação:</strong> ${s.indicacao}</p><p><strong style="color:var(--teal)">Fio:</strong> ${s.fio}</p></div>`).join('');
+}
+
+const colorMap={'Eletivo':'#27ae60','Emergência':'var(--danger)','Geral':'var(--muted)','Hospital':'var(--blue)'};
+function renderProtocols(){
+  const all=allProtocols();
+  if(!all.length){document.getElementById('proto-list').innerHTML=`<div class="empty-state"><p>Nenhum protocolo cadastrado ainda.</p></div>`;return;}
+  document.getElementById('proto-list').innerHTML=all.map(p=>{
+    let body='';
+    if(p.sections){
+      const secs={};p.items.forEach(it=>{if(!secs[it.section])secs[it.section]=[];secs[it.section].push(it);});
+      body=Object.entries(secs).map(([sec,items])=>`<div style="margin-bottom:12px"><div class="section-header">${sec}</div>${items.map(it=>`<div class="proto-row"><span class="proto-label">${it.label}</span><span class="proto-val">${it.val}</span></div>`).join('')}</div>`).join('');
+    }else{body=p.items.map(it=>`<div class="proto-row"><span class="proto-label">${it.label}</span><span class="proto-val">${it.val}</span></div>`).join('');}
+    return`<div class="proto-card"><div class="proto-head"><h3>${p.hospital?'🏥 ':''}${p.name}</h3><div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:${colorMap[p.urgencia]||'var(--muted)'};font-weight:600">${p.urgencia}</span>${p.id.startsWith('h')?`<button class="delete-btn" onclick="deleteProtocol('${p.id}')">✕</button>`:''}</div></div><div class="proto-body">${body}</div></div>`;
+  }).join('');
+}
+
+function deleteProtocol(id){customProtocols=customProtocols.filter(p=>p.id!==id);saveCustom();renderProtocols();showToast('Protocolo removido');}
+
+let editorOpen=false;
+function toggleEditor(){
+  editorOpen=!editorOpen;
+  document.getElementById('proto-editor').style.display=editorOpen?'':'none';
+  document.querySelector('#proto-editor-toggle button').textContent=editorOpen?'✕ Cancelar':'+ Adicionar protocolo do hospital';
+  if(editorOpen){editorItems=[];renderEditorItems();}
+}
+function renderEditorItems(){
+  const list=document.getElementById('items-list');
+  if(!editorItems.length){list.innerHTML='<div style="padding:10px 12px;font-size:12px;color:var(--muted)">Nenhum item adicionado ainda.</div>';return;}
+  list.innerHTML=editorItems.map((it,i)=>`<div class="item-row"><span style="font-size:11px;color:var(--muted);min-width:100px">${it.label}</span><span style="font-size:12px;flex:1">${it.val}</span><button class="rm" onclick="removeItem(${i})">×</button></div>`).join('');
+}
+function addItem(){
+  const label=document.getElementById('item-label').value.trim();const val=document.getElementById('item-val').value.trim();
+  if(!label||!val){showToast('Preencha rótulo e valor');return;}
+  editorItems.push({label,val});document.getElementById('item-label').value='';document.getElementById('item-val').value='';renderEditorItems();
+}
+function removeItem(i){editorItems.splice(i,1);renderEditorItems();}
+function saveProtocol(){
+  const name=document.getElementById('ed-name').value.trim();const urgencia=document.getElementById('ed-cat').value;
+  if(!name){showToast('Digite o nome do protocolo');return;}if(!editorItems.length){showToast('Adicione ao menos um item');return;}
+  customProtocols.push({id:'h'+Date.now(),name,urgencia,hospital:true,items:[...editorItems]});
+  saveCustom();toggleEditor();renderProtocols();showToast('✓ Protocolo salvo!');
+}
+
+const anatData=[
+  {title:'Triângulo de Calot',desc:'Delimitado pela borda inferior do fígado, ducto hepático comum e ducto cístico. CVS obrigatória antes de qualquer clipagem.'},
+  {title:'Ponto de McBurney',desc:'1/3 da distância entre a espinha ilíaca ântero-superior direita e o umbigo. Referência para incisão na apendicectomia aberta.'},
+  {title:'Triângulo de Hesselbach',desc:'Vasos epigástricos inferiores (lateral), ligamento inguinal (inferior) e bainha dos retos (medial). Hérnia direta passa por dentro.'},
+  {title:'Fascia de Toldt',desc:'Plano avascular entre o mesocólon e o retroperitônio. Essencial nas colectomias. Evita lesão de ureter e vasos gonadais.'},
+  {title:'Ligamento de Treitz',desc:'Ângulo duodeno-jejunal. Marco que separa TGI alto de TGI baixo. Referência obrigatória na exploração cirúrgica.'},
+  {title:'Triângulo de Petit',desc:'Lombar inferior: crista ilíaca, oblíquo externo e grande dorsal. Ponto de fraqueza para hérnia lombar inferior.'},
+];
+function renderAnat(){document.getElementById('anatomia-content').innerHTML=anatData.map(a=>`<div class="anat-card"><h3>${a.title}</h3><p>${a.desc}</p></div>`).join('');}
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+filterProcs();
+</script>
+<script>
+const _RX_PDF = "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYwMzE3MTk0NjI2KzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYwMzE3MTk0NjI2KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKHVudGl0bGVkKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA1MDU0Cj4+CnN0cmVhbQpHYXUwRz8jTF5uRWRjUUNpKEpUaSlyRl1mUyVLNzRIdEBTM15nOSUwQGNZP2owSFJYOCc/bUQvKS80IjFvJkVaZkFlZisyaFVSUUlbXXNXNEo2ZjZjZi9ZQ0Y5cyZhOlgzOk8wKWw8T1JYajE5aFYyYChjV2pNKV5ccGdcNFlLc2Y6QylhOz9uL3BbakI9dUYkOzs2IyVcKyImPldSRTpIVDcoQEglaz85Y3Azay8iNC9mPzQ0VGdXMyhFKytlN2QzYjlrS1snKEpFdUtYZjNOPDIwSWxiIzkrYTs9VzUkIkZFO0IlYF9qZXVcTzc4ZFQ7WFplUlheQWNQR2tuUS5xTEAjZj9gT2NcNHI7dCVRY1NvL1g+YTopLkRaTis2ZDI2YldPYW5PMlB1L1RxUGlBdTJWP2pDYGssWmtcQXQ1TlgmNDonLUU7dUQ0WTBbSHFkRmI3REg3LzxCbHU0amxjJVtoNDc4RWVubnRqPyNqNWVlVFNvPDVIVUheKE4oZmpDSmdiKiNAVz1pV29BNiguaExwMHEkI1NjViojNWA6Wi4mMWhAUDA7YVEhUmNLbU1HLyNVJGZBLERSaiYkW0xOTXNmaHFDYDxmOWZbcycjPiFFb0c0SSlUTFdVMz8sKFlCQVBzNz85bWc0bW5EPkNoWlM1ZkMpYjU6UDleXjsoPFxMZ2kqQFlkXTQtTzxmKjFRM0BgLitwQnU/SlRZUzk4NiMpOyYpcGFpXDkmOFxzJVJWYWNLSV1hdGRfNkEnQkc7YDQ+WmVzJlkuUSdAdWtLPnI4UlhbKUpGNj4oUDtXZmIhUC9FND5DOkxyIXJcISplKzUkSltiOEc5dVQwVl0uSjorNkhNTmIwJTErPlApLS9ZcjdxWTNFIWdIS2A1bCskM1BTIiVDQU9tWkUtX2JhdGpoNmZpN1gzVy84MnFSLUNGOCwoK1xmWnVTZjpobUFuImRRSnFDX1lVOlpsVz0jT1QuZS1BSzptTmpuYG41XF5hM0crQDBxZjNOUStLMDw8JjV0Wlo9KSNNUChPODxadG1bUXBhY2ZeMnNtdUkiaGA1OT45NEdBPHRGPzJYO10zVl5bSXIkYz1nUD4xKmVgLSZUT20mYlg6aW0/SiVZY2JFWGFnRGNjTydUaU5rVV1zMEVeUDtEQkArZURyMldqM2I+SStEJGhzY0svUWxvRXI/IyJuQEE7bSYqRTUoIThrdSwmN1A5U0U/YEU3OTpWXjU/MmYudW9oZiJwPSlUXnBqYTdOaipgPUMiTTJRZFlvX1RrJ0pJTz5caU1cV2xCUUNPQmcqTWEpXy8ncUc6SzVEMyhmIWEvTSNPJShbQyt1aEtjcy1HWTRqV1xfM0YocSNdVSJHMXBvVkE3Pypna3MxMDdyISlvQiY1Uy49XGBCa3RUKSFxPiE7OUZbcFpZU2ZVJlhZRnIjOzZqN0tKRHItPCZkWy4iQWpHdGB1Im9BNnNZUFxnMldkXDUwRF5mPWU3TEMjXSI8WjZoQXJyQkFebWByQW06azVnWidXNUw/U206ZlstZCFiaEQ8cyIqIVJHY2hATVxgc24mLD1HXm1QUTNFQzFSV2EjKVBDOjBaPGM4Qi89bkpPWVUiNi1oXnFPMk89aCREKF0wIyxYV0pBJk9IYmUpaXJRXy5lWCdePig8XlwqZSdoVmhQYyQoa1o6ZHRWOWEpLVViMmQ1b18xX0I+IlZKQ1cvTVg+O3FRPmxDMlUkZV1lUTA2MDNHM3A8SVZPTCgmUnVFPDMjNV9XVihTWyllSiktc3JSQGtDNWZjanU4Zi89IltMM2soWlRZOV5EOGsnRiZ0OkptSEIrK0JOZWpmWWU/ZVxGTCFla2lrXU5dKFlsTWsvQllJZE5eKWNwaWZZXzgmSGpXXkQjaD5scCZZYFw4a1ZxdXRNTUJacyFaUWYtPUsiKWUxa05jJDhDXGlhI20rN0Uja11RVl9cY2JeYDdjZCxlMFBZS2Qyc04wMltDKUU8KGxpWFNoMW9kLT4pXmZIITA4VyNgJXBtW0ZuUkFcNkQ2PlpyJFVnXSk4QVJzIV9XbWZcRUhVIic3RiJlXVYkTG8lUl8oKzErSzpxcCVQNkhpLDNhbnNjbCc7P04yQEsrOCNuVmAnXnEtP2hIU1wmV0UzbT5xYEpuL0VecGRdMysuYUFWZSpmR1pIYiVOSjlhKjBnSDE8T0xacG5jPFNeQWdwMyNlVktaOk1MJUhtOCtZS3NncSMqUSRiayYuKmUlJWtodSkqVmQxcUNrX1NYPitCPDxsMzFsJlglLmgmbDpbIj10cmAxZEtnUyIwNWtVPGcnTFs4KU1dYUpmW245Q2MrT00/UkVfIzA7cm1DNEIsNEhEcEhVQWVKNnUnbDRcbCZjRkYuYC5CYCZIKm9KaW4oRC5OWDYvQDxabmwwQEpscHMyZ3FfRW9wOTEuJVxEN1ZnNzUzTlpBO1VDRCc5JyNQO0RCIiVNU1UvJGg/KmoobV9MXytKPkhDXyw4Qzs+Y3BIKitNVT5xMW1edUApZ2FeM0I5ZWNwOU1GIVYvJSlOcU9hZ3NgSFpjLzwvKGBEQGlmSylNYyswUWJfJS1ZOTUwIyNxWlQmdG9NIlAiWmQrZmc2azNeSk8iaCdca25jO0BLcVZaPTs/Tj1yJlA0LDxGMFRPKCVpZUpWajBaUigxUHJXTGI3L0RCYGw/PVlNJUhWJF4jN3UzcyVARWlsITFscSs5PDstXl0kMSJMN2dSWHIkQkt0SjwyOzgpP2cnbV9WQUtjQideNV9sRlNiZEdOR2NfSmJsOCZvTmtbNUolSGQhZzExN1BNZm0iZWtePzp1UD5EJDcxbm5sKVp0UTw4ZV5TOEhLKW9VQiNBKnNjIVY/Tz1YSCosN0dNOUNYOldcWzwvVERocj4/I1U8Xi4mdTE5ODNfKT1QWU4nREhXJDhgZVhONjdOYSZgOXE4NipvYEdiOVAoJCMoT0cjXGE5alE2Mm5aaShhWXRPIzdPTzc4J2MyVyhNbDEjL1Y7Q2FjXG8oSW83MW1vYk5iOjY1ajY7PGVkT0Y3dTNCNl9NJSsmZFFHNlY5N3IibVArSDkicnREMS9RRnMmWTYyVV03TmdvUVZdPU5QXjZYUF8kO2Y9XDNnT0ttOS1YSWwiRmMyYHImJV9qIUJLTFNuIz5ocEVdQFwtMUJjbkZZKis2PUExSyc4PlBCb1chO1xhT20tTUZiPUoxTj9qVWBTS2wnY3N0WDRiQ0tQWjhMRCtnLklqcyE/aytwLjpNTz9ITmAsLUIkQkAlWGJ1Tj40OCJaIyh0MDFrXmhQXk4yRlRfTVg1Z1NuTU1wMkpSQzVEa2I0cDVTblgyZzgmJEVmUj9SY0BKN2pzNG5DQjE9WllbR2UlUUkuWy1sXF9idWdbWjhiblhtJV8mUytIVUQmcEtcYFxWJ1NmK1lgdSFhOilCZiowRExfT0JYdUJjYzA8UGxxbnU9TlFlbWpBL1NiUEdXMXNbIiNicENfZXRpKUtaKzhqUDdROTVxWE1iYDxGNiRmO2E9X3M1aTtjIjEnW10zdT9xIzQpRUduXEBvKURnOktaLE44I2dAaDtOSmU8OVFnK0BfPHUjZS8/LSFjNEpSViFfZThcWEAraTQscjAqMVprNFUsYF4iKUpacmtgNkAkYXA9I0sqJDdidV9jWj1zWklwTSdqSjJDK0hVSCZEcTo5N19aI083TTJuSk5kPFRpY2UuOiVYbTlaRlslX2drMUMpR24wIkw0Q2h1cFk2Q29hTk02XGhdVy9jZ3FpNiltcGZfJydEWzAoXmpuSzxibVgrQE40RUBCO2g0OEtiRSpUaU1ZaDtRN2xuQUJAK0A0PDhFPUl1RlpAQFNEI1EvXjw9JlkkMUBiX0tSJXNZPyM+b0NMJUdpTE8xRnJgaW07STMhbjBybT5qS11YJDxkXkAjNUpXUytvQSg7XFlcOlIqWjhdUi8mX0k8W1MyZWc3QiFcUmEuK25BRnIkRCdeaFUiQUFIXSM9dUZERUFEKDQhJHFeazM9Rjl1LE0oZjIjVHMvMSMmYlo2QjByQjQoW1VFKiJDbiwiLE80SCxcNV5NXSFXZm9FVT5dJWNvUjtbWnNGRnJrLHIjJG0nJVphJEIiU3ElQWhuNDoybEtZLWpGZkAhQ0k9OnFNaDkwLlhoXThuP2Vva1VOZi8wV10pa0RKNWBmVmpIRTxKRyhFRDhPUTs0TkEiJyNGZjBcLmlvJlVeKlZSPUBEaURJJlFOKVBbb0dAJmYzQCpSMkxXJEdnXkg7LGBudWVHY1gxOE0paipyZVc+TXBfSEdQdDc2b2gjO3EuZy0/N2pFci5nI0h1Li1XKklDImQnPVY7STRmP0hKKjFXKSRJL082VT1XXkxUQSIiI105aGlkNVonNkYpdWNWYFRRJ2gnJmprJEBZbT1TUSRlSD5oVmEtRVYoISxgLGFIVy5vbyhtLFpDYysiIUw9ci5xKU9laTAxKUtyKylGNy8lNDtyYUwzIzxGLFomdDZ1OEVoU3JIZk9TajM2S2ssSVhiT3UidGBNQVo8XHE5PFtFXVFLQ2RaWj9xO05hU11PSWJMUENlOV9ycUg+M2s9b2FZTi4mTmg0KWRaVWlTMzNqZmtnN1JGUFBbP21RPiszbDZRSkdQL2RaUmZsYSFYN0drWT1gQ1VLYWtpSEY2dDpwVlYvb1twIjxmbWQ9LVJnJEleQ0ptc3VSZF5ocUZfQl9EUkNHYHMjbEsja3EudW1BPSw3K15SSTFOMT0qXk8zOCY+QmdbOUs2L0JRPCQ8dC5PIzBrUW09KEVhWVtNbiU+ZW8lQDZNWlAoZTtOcTNVNTpCU1dvZTM8b207MDdhUWQiP09OJzgvVVclbXAxN0hmazZyQklGJycvQldONWM8aEUvZUdYUkRRVFxCdEFTTGBkYF5QMzdLVSMqVT9hZUdeYD5UbDxbZzo9QEJiNG08T1Y8Q0BJaj47YWEtVjBSRzlBTkZwMzROQ0YyZ3RmLmwmKnEyOGgkZjRkKFxpaE8ndXQ3NVFmRSpHU0ZIMWNedWo5YF1EaSQ8QHRPMy8wbDhLWGZNUilgSllRMnU4QWA5NiRAVC4qS0VtNyJKOF5KVGhyZ3Q9LDxSLi9lOl1QckM9OF1MWl1BXzMrZWRSdVhRTEUsQ0N1XiUoQTJMVjotaitjOClhKGlhKTEjLVwqKSNWaTRzRnEsXjtyLmlCNE5pQCovVm87ayVgWSJpJjIoN1RfZDAuXEFwOkRccydLQVcuTUpRMzorXycwTzc7YURMV1MjdHNkJTlUXCgpSjcnaDhCbDchLm9BRUE4O1hCYTIvRGNBcVg4P2xFLF5rKzI2RzdtRTZKVzBBRWc2Z05CL01zRXF1RHJRXypsODUnOHJkUDJGOi5XXCRvbVw5RzNWcDdUQjpKMyE5UUtXSlRRNEwjanRIYFNUalY6JiRUPShUM2BcamYpNyRKV1FeSVEqPlMrSjdIXz1TZFglS2VbZSI0WlVHYCxcc0N0XzpidGokY1VbOjgxclc2PC1OQnRAUl5SM1NUdWNnKHAwZyg0RFQ4RlkoXTZrZUIhTl5COlhCXUQ3aDBmXXAsRi02PzwpbDdvKVdVampIQ10wK2QyR00yKV5YRUpealpFa0wiJV0pNFc7UzRGSV5wcUJKRDZTbSsodVgvMSloLWAmdEo7XCUvLyskTC5nZV5yPWFCbiQ6O2hsVWM0WC5CKnUqa3UtTG0tc24saDlqYjRlMiYrb1clS04rK2onS2QyO1daP2A/KyZaOV9JOSolLz86Nl81QVErSj5LPTxpbVVAOWxMQVAvSi5QUzcxRj1VQXAqQTI7YyREYD5nTEA3cVxzPG9IX289LmRhITVgTDE3VCREcXMzPCpoPSY4U0dyWjQoLkBCPEBoOGhBcDsxN2Y7XDw0Zy5dOTEsRjs6cVAlb3E7RHAyY0dXWCxMOVBLNCtCUU9hOS0+P2IhLDxTND1GMSsyVWpfaGleT3UhaV5SNyRPRy9GKzJvTXNRYGxMcXEsSGg4PGVtI2VuRU09OUUtZW05Rz09LSs4I2grV05xPSNpWypFWUcsbmFJTGlUOm9GaT8haC4zZC8/ZzQ6R0EpIk0yXCg0KyZoLltwI1dCKS5KQWlyOClMX1EqTiZDTHEiXFtDUCglVmEqVWgjOEVdKV0rZWg+UClpPG9lWW1rRig/bj1ORz1UcGYoOEBAYEkqWkBvKFJwbjJkPHI4aE1rJiQlQGFvcTpgLW9yKWM6X3NLRnElPFpXZ1w7XVw0b1I0ZCdpbGtHP1RIQVJhKVEkUSkhSS9SdWZcbC86bV1cYkZkP0xMKUhIVGZuJHIjLVsvXj1wYiY6PFElWCtqTG9nZGxbVDE3K0hFS1ghbS1YcCNZVW9QM3QkTDF0STRjLzdPQHFlPGUwRkshWiZKQzNYKGhzVCM7Kj1kIWI+SilUO0hiTiJKcmQ0VzdvUV5pL09MZ1pkT0ZvcCU1MiJqcm4tZUM0N3RZbVFnVFhxMSlgRidPX3NRJmFdPjxCIjFhNiVXXzdVTyklRVsuVWI/cGtbUFVFV0twWy10UC9KZ2hCcEZqOCwqOGVwVC1wRmshISZBOlFkIWJyWClSZkpIZU43KmA3V1NJdSE3W2JvTFsmPlNDLVwwXFZrYS9jXDF0XztjXXJaYEA+SipJKW1zbz9yUTtTKUdlOmtrSWltNk4mQ2ZENSIzNClGa1B+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MjQgMDAwMDAgbiAKMDAwMDAwMDU5MiAwMDAwMCBuIAowMDAwMDAwODUzIDAwMDAwIG4gCjAwMDAwMDA5MTIgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8MzNlNTBhYjZiM2NhZjAyZWY1NzYxNDcwYmIzMTU2ODk+PDMzZTUwYWI2YjNjYWYwMmVmNTc2MTQ3MGJiMzE1Njg5Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgo2MDU3CiUlRU9GCg==";
+function gerarPrescricao(){
+  const today=new Date();
+  const dateStr=`${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
+
+  const a = document.createElement('a');
+  a.href = 'data:application/pdf;base64,' + _RX_PDF;
+  a.download = 'prescricao_colecistectomia_vlp.pdf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('✓ Prescrição baixada!');
+}
+</script>
+</body>
+</html>
